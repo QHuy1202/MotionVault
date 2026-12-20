@@ -70,6 +70,32 @@ let spotifySocket = null;
 
 let spotifyActive = false;
 
+// ========================================
+// PLAYBACK STATE
+// ========================================
+
+let actualPlaying = false;
+
+let pendingPlaying = null;
+
+let playbackTimer;
+
+function clearPendingPlayback() {
+
+    clearTimeout(playbackTimer);
+
+    pendingPlaying = null;
+}
+
+function showPlayback(playing) {
+
+    updatePlayIcon(playing);
+
+    musicStatus.textContent = playing
+        ? "ĐANG PHÁT"
+        : "TẠM DỪNG";
+}
+
 let musicDuration = 0;
 
 let isSeeking = false;
@@ -133,6 +159,10 @@ function resetMusicPlayer() {
 
     spotifyActive = false;
 
+    clearPendingPlayback();
+
+    actualPlaying = false;
+
     musicDuration = 0;
 
     musicPlayer.classList.remove("has-track");
@@ -187,9 +217,18 @@ function updateMusicPlayer(data) {
 
     musicPlayer.classList.add("has-track");
 
-    musicStatus.textContent = data.playing
-        ? "ĐANG PHÁT"
-        : "TẠM DỪNG";
+    actualPlaying = data.playing;
+
+    // Spotify confirmed the requested state
+    if (actualPlaying === pendingPlaying) {
+
+        clearPendingPlayback();
+    }
+
+    // Synchronize playback UI
+    showPlayback(
+    pendingPlaying ?? actualPlaying
+);
 
     musicTitle.textContent = data.title;
 
@@ -215,7 +254,6 @@ function updateMusicPlayer(data) {
         }
     }
 
-    updatePlayIcon(data.playing);
 
     musicDuration = data.duration;
 
@@ -315,6 +353,10 @@ function sendSpotifyCommand(action, value = null) {
     );
 }
 
+// ========================================
+// INSTANT PLAY / PAUSE
+// ========================================
+
 playButton.addEventListener("click", () => {
 
     if (!spotifyActive) {
@@ -324,7 +366,33 @@ playButton.addEventListener("click", () => {
         return;
     }
 
+    if (spotifySocket?.readyState !== WebSocket.OPEN) {
+        return;
+    }
+
+    // Send command to Spotify
     sendSpotifyCommand("toggle");
+
+    // Update UI immediately
+    pendingPlaying = !(
+        pendingPlaying ?? actualPlaying
+    );
+
+    showPlayback(pendingPlaying);
+
+    // Restore actual state if command fails
+    clearTimeout(playbackTimer);
+
+    playbackTimer = setTimeout(() => {
+
+        clearPendingPlayback();
+
+        if (spotifyActive) {
+
+            showPlayback(actualPlaying);
+        }
+
+    }, 2000);
 });
 
 prevButton.addEventListener("click", () => {
@@ -389,3 +457,4 @@ volumeSlider.addEventListener("change", () => {
 resetMusicPlayer();
 
 connectSpotify();
+

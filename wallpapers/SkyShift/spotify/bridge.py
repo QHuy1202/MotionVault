@@ -621,6 +621,27 @@ async def serve_wallpaper(connection, request):
     return response
 
 # ================================================
+# DESKTOP FOCUS SERVICE
+# ================================================
+
+async def run_desktop_focus():
+
+    try:
+
+        from desktop_focus import watch_focus
+
+        print("[INFO] Starting Desktop Focus Service...")
+
+        await watch_focus()
+
+    except Exception as error:
+
+        print(
+            "[ERROR] Desktop Focus Service:",
+            error
+        )
+
+# ================================================
 # START SKYSHIFT SERVER
 # ================================================
 
@@ -658,7 +679,23 @@ async def main():
 
         print("[INFO] Waiting for SkyShift connection...")
 
-        await asyncio.Future()
+        # Start Desktop Focus Service
+        focus_task = asyncio.create_task(
+            run_desktop_focus()
+        )
+
+        try:
+
+            await asyncio.Future()
+
+        finally:
+
+            focus_task.cancel()
+
+            await asyncio.gather(
+                focus_task,
+                return_exceptions=True
+            )
 
 
 # ================================================
