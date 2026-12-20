@@ -1,0 +1,410 @@
+/* Nạp sau style.css. Tông màu lấy từ thuộc tính data-scene của body. */
+body[data-scene="day"] {
+    --tint: 122, 226, 255;
+    --lit: #d6f7ff;
+    --clock-color: #fffdee;
+    --date-color: #e0f7ff;
+    --clock-glow: rgba(255, 238, 174, .41);
+}
+
+body[data-scene="sunset"] {
+    --tint: 255, 162, 100;
+    --lit: #ffdfbe;
+    --clock-color: #ffe7bd;
+    --date-color: #ffcfab;
+    --clock-glow: rgba(255, 154, 92, .56);
+}
+
+body[data-scene="night"] {
+    --tint: 144, 175, 255;
+    --lit: #d7e5ff;
+    --clock-color: #ddecff;
+    --date-color: #bdceff;
+    --clock-glow: rgba(137, 185, 255, .51);
+}
+
+.clock-time {
+    text-shadow: 0 2px 10px var(--clock-shadow), 0 0 24px var(--clock-glow),
+        0 0 44px var(--clock-glow);
+}
+
+.clock-date {
+    text-shadow: 0 2px 7px var(--clock-shadow), 0 0 17px var(--clock-glow)
+}
+
+/* Vùng nhận chuột mở rộng xuống dưới, không đẩy thanh lên. */
+.control-dock {
+    padding: 0 12px;
+    bottom: calc(max(80px, 10vh) + 12px)
+}
+
+.control-dock::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    height: 32px;
+    left: 0;
+    right: 0;
+    pointer-events: auto;
+}
+
+@media(max-width:768px) {
+    .control-dock {
+        bottom: 82px
+    }
+}
+
+.control-panel,
+.control-panel:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, .095), rgba(255, 255, 255, .018)),
+        rgba(6, 20, 39, .15);
+    border: 1px solid rgba(240, 249, 255, .24);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+    backdrop-filter: blur(16px) saturate(135%);
+    box-shadow: inset 0 1px 0 #ffffff26, 0 6px 22px #03142b20;
+    transition: opacity .20s ease, transform .23s ease;
+}
+
+.control-panel.hidden:not(.pinned) {
+    opacity: 0;
+    transform: translateY(4px) scale(.992);
+    pointer-events: none;
+    transition: opacity .17s ease-out, transform .17s ease-out;
+}
+
+.control-panel.pinned {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto
+}
+
+.scene-controls {
+    position: relative;
+    isolation: isolate
+}
+
+.control-panel .scene-btn,
+.control-panel .rain-btn,
+.control-panel .auto-btn {
+    position: relative;
+    z-index: 1;
+    color: #f5faff;
+    text-shadow: 0 1px 5px #07172f99;
+}
+
+.scene-controls .scene-btn.active {
+    background: transparent;
+    box-shadow: none;
+    color: white;
+}
+
+.scene-controls .scene-btn:not(.active):hover {
+    background: #ffffff12
+}
+
+.water-lens {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 999px;
+    overflow: hidden;
+    box-sizing: border-box;
+    background:
+        radial-gradient(ellipse at 48% 118%, rgba(255, 255, 255, .36), transparent 58%),
+        linear-gradient(165deg, #ffffff37, #ffffff08 53%, #ffffff19);
+    background-color: rgba(var(--tint), .27);
+    border: 1px solid rgba(255, 255, 255, .51);
+    box-shadow: inset 0 1px 2px #ffffffa1, inset 0 -3px 7px rgba(var(--tint), .46),
+        inset 0 0 0 2px #ffffff08, 0 3px 8px #06163230;
+    transition: transform .56s cubic-bezier(.22, .86, .2, 1.05),
+        width .5s cubic-bezier(.22, .86, .2, 1), background-color .85s, box-shadow .85s;
+}
+
+.water-lens::before {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 14%;
+    width: 66%;
+    height: 12px;
+    border-radius: 50%;
+    background: linear-gradient(#ffffff63, transparent);
+    transform: rotate(-4deg);
+}
+
+.water-lens::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 33% 18% at 65% 92%, #ffffff73, transparent),
+        radial-gradient(circle at 10% 45%, #ffffff68, transparent 5%);
+}
+
+.control-panel .auto-btn.active {
+    color: var(--lit);
+    background: rgba(var(--tint), .21);
+    box-shadow: inset 0 0 0 1px rgba(var(--tint), .56), 0 0 14px rgba(var(--tint), .15);
+    transition: color .75s, background-color .75s, box-shadow .75s, transform .2s;
+}
+
+.control-panel .auto-btn.active svg {
+    filter: drop-shadow(0 0 4px currentColor)
+}
+
+/* Thời tiết & nguồn. Chỉ xuất hiện khi Auto được bật. */
+.weather-credit {
+    display: none !important
+}
+
+#localWeather {
+    display: none
+}
+
+body.auto-mode #localWeather {
+    margin-top: 12px;
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    justify-content: center;
+    font: 500 clamp(12px, 1vw, 16px) "Segoe UI", sans-serif;
+    color: var(--clock-color);
+    text-shadow: 0 1px 5px #031328b0;
+    white-space: nowrap;
+    letter-spacing: .02em;
+}
+
+#localWeather details {
+    position: relative;
+    pointer-events: auto
+}
+
+#localWeather summary {
+    cursor: pointer;
+    list-style: none;
+    line-height: 1.4;
+    padding: 3px;
+    opacity: .88;
+}
+
+#localWeather summary::-webkit-details-marker {
+    display: none
+}
+
+#localWeather .source-box {
+    position: absolute;
+    top: 105%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 14px;
+    border: 1px solid #ffffff40;
+    background: #0b1e35ed;
+    color: white;
+    border-radius: 12px;
+    font: 13px/1.6 "Segoe UI", sans-serif;
+    white-space: normal;
+    width: min(235px, 58vw);
+}
+
+#localWeather a {
+    color: #c7ebff
+}
+
+@media(max-width:600px) {
+    #localWeather .source-box {
+        left: auto;
+        right: -18px;
+        transform: none
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .control-panel,
+    .water-lens,
+    .auto-btn,
+    .clock-time,
+    .clock-date {
+        transition: none !important
+    }
+}
+
+#localWeather #localConditions {
+    color: inherit;
+    text-decoration: none;
+    pointer-events: auto
+}
+
+#localWeather #localConditions:hover {
+    text-decoration: underline
+}
+
+/* ========================================
+   DYNAMIC RAIN BUTTON
+======================================== */
+
+.control-panel .rain-btn.active {
+
+    color: var(--lit);
+
+    background: rgba(var(--tint), 0.21);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(var(--tint), 0.56),
+        0 0 14px rgba(var(--tint), 0.15);
+
+    transition:
+        color 0.75s ease,
+        background-color 0.75s ease,
+        box-shadow 0.75s ease,
+        transform 0.2s ease;
+}
+
+
+/* Rain Icon */
+
+.control-panel .rain-btn.active svg {
+
+    color: var(--lit);
+
+    filter: drop-shadow(
+        0 0 4px currentColor
+    );
+}
+
+
+/* Toggle Switch */
+
+.control-panel .rain-btn.active .toggle-switch {
+
+    background: rgba(var(--tint), 0.75);
+
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 0.3),
+        0 0 12px rgba(var(--tint), 0.45);
+
+    transition:
+        background-color 0.75s ease,
+        box-shadow 0.75s ease;
+}
+
+
+/* Toggle Circle */
+
+.control-panel .rain-btn.active .toggle-circle {
+
+    background: var(--lit);
+
+    box-shadow:
+        0 0 8px rgba(var(--tint), 0.8),
+        0 2px 5px rgba(0, 0, 0, 0.2);
+
+    transform: translateX(18px);
+
+    transition:
+        transform 0.3s ease,
+        background-color 0.75s ease,
+        box-shadow 0.75s ease;
+}
+
+/* ========================================
+HIDE WEATHER INFO BUTTON
+======================================== */
+
+#localWeather details {
+
+    display: none;
+}
+
+/* ========================================
+   AUTO MODE - LOCK CONTROLS
+======================================== */
+
+.control-panel .scene-btn,
+.control-panel .rain-btn {
+
+    transition:
+        opacity 0.4s ease,
+        color 0.75s ease,
+        background-color 0.75s ease,
+        box-shadow 0.75s ease,
+        transform 0.2s ease;
+}
+
+
+/* Các nút bị khóa */
+
+.control-panel .scene-btn:disabled,
+.control-panel .rain-btn:disabled {
+
+    opacity: 0.35;
+
+    cursor: default;
+
+    transform: none;
+}
+
+
+/* Khung cảnh hiện tại vẫn nổi bật hơn */
+
+.control-panel .scene-btn.active:disabled {
+
+    opacity: 0.75;
+}
+
+
+/* Rain đang bật tự động */
+
+.control-panel .rain-btn.active:disabled {
+
+    opacity: 0.65;
+}
+
+
+/* Loại bỏ hiệu ứng hover khi bị khóa */
+
+.control-panel .scene-btn:disabled:hover,
+.control-panel .rain-btn:disabled:hover {
+
+    transform: none;
+}
+
+.control-panel .scene-btn:disabled:not(.active):hover,
+.control-panel .rain-btn:disabled:not(.active):hover {
+
+    background: transparent;
+}
+
+
+/* Không cho icon chuyển động khi bị khóa */
+
+.control-panel .scene-btn:disabled:hover svg,
+.control-panel .rain-btn:disabled:hover svg {
+
+    transform: none;
+}
+
+
+/* Làm dịu lớp Liquid Glass khi Auto bật */
+
+body.auto-mode .water-lens {
+
+    opacity: 0.55;
+}
+
+
+/* Làm nổi bật nút Auto */
+
+.control-panel .auto-btn.active {
+
+    color: var(--lit);
+
+    background: rgba(var(--tint), 0.28);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(var(--tint), 0.65),
+        0 0 18px rgba(var(--tint), 0.25);
+
+    opacity: 1;
+}

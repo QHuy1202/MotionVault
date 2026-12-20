@@ -1,0 +1,882 @@
+/* Reset CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Thiết lập màn hình */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #081226;
+    font-family: "Segoe UI", sans-serif;
+    user-select: none;
+}
+
+/* Thiết lập Canvas */
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Lớp phong cảnh */
+#landscape {
+    z-index: 1;
+}
+
+/* Lớp thời tiết */
+#weather {
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ========================================
+CONTROL DOCK
+======================================== */
+
+.control-dock {
+
+    position: fixed;
+
+    bottom: max(80px, 10vh);
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 10;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 12px;
+
+    max-width: 100vw;
+}
+
+
+/* ========================================
+GLASS CONTROL PANEL
+======================================== */
+
+.control-panel {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 8px;
+
+    background: rgba(15, 25, 45, 0.45);
+
+    backdrop-filter: blur(20px);
+
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    border-radius: 50px;
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.25s ease,
+        background 0.3s ease;
+}
+
+
+/* ========================================
+CONTROL GROUPS
+======================================== */
+
+.scene-controls,
+.weather-controls {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+}
+
+
+/* ========================================
+DIVIDER
+======================================== */
+
+.divider {
+
+    width: 1px;
+
+    height: 28px;
+
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* ========================================
+SCENE BUTTONS
+======================================== */
+
+.scene-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    border: none;
+
+    border-radius: 40px;
+
+    background: transparent;
+
+    color: rgba(255, 255, 255, 0.75);
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.2s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* ========================================
+ICONS
+======================================== */
+
+.control-panel svg {
+
+    width: 20px;
+
+    height: 20px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.8;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* ========================================
+ACTIVE BUTTON
+======================================== */
+
+.scene-btn.active {
+
+    background: rgba(255, 255, 255, 0.92);
+
+    color: #14253D;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ========================================
+RAIN BUTTON
+======================================== */
+
+.rain-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 12px 16px;
+
+    border: none;
+
+    border-radius: 40px;
+
+    background: transparent;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.2s ease;
+}
+
+
+/* ========================================
+TOGGLE SWITCH
+======================================== */
+
+.toggle-switch {
+
+    position: relative;
+
+    display: inline-block;
+
+    width: 40px;
+
+    height: 22px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.25);
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* ========================================
+TOGGLE CIRCLE
+======================================== */
+
+.toggle-circle {
+
+    position: absolute;
+
+    top: 3px;
+
+    left: 3px;
+
+    width: 16px;
+
+    height: 16px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+
+    transition: transform 0.3s ease;
+}
+
+
+/* ========================================
+RAIN ACTIVE
+======================================== */
+
+.rain-btn.active {
+
+    color: #8DE4FF;
+}
+
+.rain-btn.active .toggle-switch {
+
+    background: #38BDF8;
+
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+}
+
+.rain-btn.active .toggle-circle {
+
+    transform: translateX(18px);
+}
+
+/* ========================================
+BUTTON HOVER
+======================================== */
+
+.scene-btn:not(.active):hover,
+.rain-btn:hover {
+
+    background: rgba(255, 255, 255, 0.12);
+
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+BUTTON CLICK
+======================================== */
+
+.scene-btn:active,
+.rain-btn:active {
+
+    transform: scale(0.95);
+}
+
+
+/* ========================================
+KEYBOARD FOCUS
+======================================== */
+
+.scene-btn:focus-visible,
+.rain-btn:focus-visible {
+
+    outline: 2px solid #7DD3FC;
+
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+PANEL HOVER
+======================================== */
+
+.control-panel:hover {
+
+    background: rgba(15, 25, 45, 0.6);
+}
+
+/* ========================================
+DAY ICON ANIMATION
+======================================== */
+
+.scene-btn[data-scene="day"]:hover svg {
+
+    transform: rotate(45deg);
+}
+
+
+/* ========================================
+SUNSET ICON ANIMATION
+======================================== */
+
+.scene-btn[data-scene="sunset"]:hover svg {
+
+    transform: translateY(-3px);
+}
+
+
+/* ========================================
+NIGHT ICON ANIMATION
+======================================== */
+
+.scene-btn[data-scene="night"]:hover svg {
+
+    transform: rotate(-15deg);
+}
+
+
+/* ========================================
+RAIN ICON ANIMATION
+======================================== */
+
+.rain-btn:hover svg {
+
+    transform: translateY(2px);
+}
+
+/* ========================================
+AUTO HIDE CONTROL PANEL
+======================================== */
+
+.control-panel.hidden {
+
+    opacity: 0;
+
+    transform: translateY(8px) scale(0.98);
+
+    pointer-events: none;
+}
+
+/* ========================================
+RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+
+    .control-dock {
+
+        bottom: 70px;
+    }
+
+    .control-panel {
+
+        padding: 6px;
+
+        gap: 6px;
+    }
+
+    .scene-btn,
+    .rain-btn {
+
+        padding: 10px 12px;
+
+        font-size: 13px;
+
+        gap: 6px;
+    }
+
+    .control-panel svg {
+
+        width: 18px;
+
+        height: 18px;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .scene-controls {
+
+        gap: 2px;
+    }
+
+    .scene-btn {
+
+        padding: 12px;
+    }
+
+    .scene-btn span {
+
+        display: none;
+    }
+
+    .rain-btn {
+
+        padding: 10px;
+    }
+
+    .divider {
+
+        height: 22px;
+    }
+}
+
+/* ========================================
+CLOCK CONTAINER
+======================================== */
+
+.clock-container {
+
+    position: fixed;
+
+    top: 15%;
+
+    left: 25%;
+
+    transform: translateX(-50%);
+
+    z-index: 5;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: white;
+
+    text-align: center;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    text-shadow: 0 4px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ========================================
+DIGITAL CLOCK
+======================================== */
+
+.clock-time {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-family:
+        "Segoe UI Light",
+        "Segoe UI",
+        sans-serif;
+
+    font-size: clamp(60px, 8vw, 145px);
+
+    font-weight: 200;
+
+    line-height: 1;
+
+    letter-spacing: -3px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+CLOCK SEPARATOR
+======================================== */
+
+.clock-separator {
+
+    margin: 0 6px;
+
+    transform: translateY(-5%);
+
+    opacity: 0.85;
+}
+
+
+/* ========================================
+CLOCK DATE
+======================================== */
+
+.clock-date {
+
+    margin-top: 16px;
+
+    font-family: "Segoe UI", sans-serif;
+
+    font-size: clamp(11px, 1.1vw, 18px);
+
+    font-weight: 400;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    opacity: 0.9;
+}
+
+/* ========================================
+RESPONSIVE CLOCK
+======================================== */
+
+@media (max-width: 900px) {
+
+    .clock-container {
+
+        left: 30%;
+
+        top: 15%;
+    }
+
+    .clock-date {
+
+        letter-spacing: 2px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .clock-container {
+
+        left: 50%;
+
+        top: 10%;
+    }
+
+    .clock-time {
+
+        font-size: 65px;
+    }
+
+    .clock-date {
+
+        font-size: 11px;
+
+        letter-spacing: 2px;
+    }
+}
+
+/* ========================================
+CLOCK ANIMATION
+======================================== */
+
+@keyframes clockBlink {
+
+    0%, 100% {
+
+        opacity: 1;
+    }
+
+    50% {
+
+        opacity: 0.45;
+    }
+}
+
+.clock-separator {
+
+    color: var(--date-color);
+
+    animation: clockBlink 2s ease-in-out infinite;
+
+    transition: color 1.5s ease;
+}
+
+/* ========================================
+AUTO MODE BUTTON
+======================================== */
+
+.auto-btn {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 12px 16px;
+
+    border: none;
+
+    border-radius: 40px;
+
+    background: transparent;
+
+    color: rgba(255, 255, 255, 0.8);
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.2s ease;
+}
+
+.auto-btn:hover {
+
+    background: rgba(255, 255, 255, 0.12);
+
+    transform: translateY(-2px);
+}
+
+.auto-btn.active {
+
+    background: rgba(52, 211, 153, 0.2);
+
+    color: #6EE7B7;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(110, 231, 183, 0.35);
+}
+
+.auto-btn:active {
+
+    transform: scale(0.95);
+}
+
+.auto-btn:focus-visible {
+
+    outline: 2px solid #6EE7B7;
+
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+
+    .auto-btn {
+
+        padding: 10px;
+
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .auto-btn span,
+    .scene-btn span {
+
+        display: none;
+    }
+
+    .control-panel {
+
+        gap: 4px;
+    }
+}
+
+.weather-credit {
+
+    position: fixed;
+
+    right: 20px;
+
+    bottom: 65px;
+
+    z-index: 5;
+
+    font-size: 11px;
+
+    color: rgba(255, 255, 255, 0.7);
+
+    text-shadow: 0 1px 4px #000;
+
+    display: none;
+}
+
+.weather-credit a {
+
+    color: inherit;
+
+    text-decoration: none;
+}
+
+.weather-credit a:hover {
+
+    text-decoration: underline;
+}
+
+body.auto-mode .weather-credit {
+
+    display: block;
+}
+
+/* ========================================
+CLOCK COLOR VARIABLES
+======================================== */
+
+:root {
+
+    --clock-color: #E6F2FF;
+
+    --date-color: #BCD6F2;
+
+    --clock-glow: rgba(130, 190, 255, 0.35);
+
+    --clock-shadow: rgba(0, 0, 0, 0.3);
+}
+
+
+/* ========================================
+DAY CLOCK
+======================================== */
+
+body[data-scene="day"] {
+
+    --clock-color: #FFFFF0;
+
+    --date-color: #F0FAFF;
+
+    --clock-glow: rgba(255, 238, 170, 0.35);
+
+    --clock-shadow: rgba(15, 65, 100, 0.4);
+}
+
+
+/* ========================================
+SUNSET CLOCK
+======================================== */
+
+body[data-scene="sunset"] {
+
+    --clock-color: #FFF0CF;
+
+    --date-color: #FFD5B5;
+
+    --clock-glow: rgba(255, 150, 80, 0.5);
+
+    --clock-shadow: rgba(70, 20, 50, 0.5);
+}
+
+
+/* ========================================
+NIGHT CLOCK
+======================================== */
+
+body[data-scene="night"] {
+
+    --clock-color: #E6F2FF;
+
+    --date-color: #BCD6F2;
+
+    --clock-glow: rgba(130, 190, 255, 0.45);
+
+    --clock-shadow: rgba(0, 0, 0, 0.35);
+}
+
+/* ========================================
+DYNAMIC CLOCK EFFECT
+======================================== */
+
+.clock-time {
+
+    color: var(--clock-color);
+
+    text-shadow:
+        0 3px 12px var(--clock-shadow),
+        0 0 25px var(--clock-glow),
+        0 0 50px var(--clock-glow);
+
+    transition:
+        color 1.5s ease,
+        text-shadow 1.5s ease;
+}
+
+
+/* ========================================
+DYNAMIC DATE EFFECT
+======================================== */
+
+.clock-date {
+
+    color: var(--date-color);
+
+    text-shadow:
+        0 2px 8px var(--clock-shadow),
+        0 0 15px var(--clock-glow);
+
+    transition:
+        color 1.5s ease,
+        text-shadow 1.5s ease;
+}
+
