@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>WebVerse | MotionVault</title>
+
+    <!-- SHARED SKYSHIFT STYLES -->
+
+    <link
+        rel="stylesheet"
+        href="/css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/css/skyshift.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/spotify/player.css"
+    >
+
+    <!-- WEBVERSE STYLES -->
+
+    <link
+        rel="stylesheet"
+        href="./css/style.css"
+    >
+
+</head>
+
+<body data-scene="night">
+
+    <!-- CITY BACKGROUNDS -->
+
+    <canvas class="bg"></canvas>
+
+    <canvas class="bg"></canvas>
+
+    <canvas class="bg"></canvas>
+
+    <div class="shade"></div>
+
+    <!-- INTERACTIVE EFFECTS -->
+
+    <canvas id="fx"></canvas>
+
+
+    <!-- WEBVERSE LOGO -->
+
+    <header id="webverseLogo">
+
+        <svg viewBox="0 0 40 44" fill="#ff3e56">
+
+            <path
+                id="leg"
+                d="M17 14 9 7 8 0 5 9 17 20
+                3 12 0 15 17 23 3 24 0 33
+                6 27 16 26 7 33 9 44 11 35
+                18 29Z"
+            />
+
+            <use
+                href="#leg"
+                transform="translate(40 0) scale(-1 1)"
+            />
+
+            <path d="M20 8 25 21 20 35 15 21Z"/>
+
+        </svg>
+
+        WEBVERSE
+
+    </header>
+
+
+    <!-- ADDITIONAL CONTROLS -->
+
+    <div class="web-tools">
+
+        <!-- RAIN SOUND -->
+
+        <button
+            id="ambient"
+            title="Âm thanh mưa"
+            aria-pressed="false"
+        >
+
+            <svg viewBox="0 0 24 24">
+
+                <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+
+                <path
+                    class="sound-off"
+                    d="M16 9l6 6m0-6-6 6"
+                />
+
+                <path
+                    class="sound-on"
+                    d="M16 9q3 3 0 6m3-9q6 6 0 12"
+                />
+
+            </svg>
+
+        </button>
+
+
+        <!-- HIDE INTERFACE -->
+
+        <button
+            id="eye"
+            title="Ẩn hoặc hiện giao diện"
+        >
+
+            <svg viewBox="0 0 24 24">
+
+                <path d="M2 12Q12-3 22 12
+                12 27 2 12Z"/>
+
+                <circle cx="12" cy="12" r="3"/>
+
+            </svg>
+
+        </button>
+
+    </div>
+
+
+    <!-- ERROR MESSAGE -->
+
+    <div id="error"></div>
+
+
+    <!-- SHARED SCENE SYSTEM -->
+
+    <script src="/js/scenes.js"></script>
+
+
+    <!-- WEBVERSE JAVASCRIPT -->
+
+    <script src="./js/city.js"></script>
+
+    <script src="./js/effects.js"></script>
+
+    <script src="./js/main.js"></script>
+
+</body>
+
+</html>

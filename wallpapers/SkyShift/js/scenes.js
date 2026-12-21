@@ -278,7 +278,10 @@ async function updateAutoScene() {
 // STORAGE CONFIGURATION
 // ========================================
 
-const STORAGE_KEY = "skyshift_settings_v1";
+const STORAGE_KEY =
+    location.pathname.startsWith("/webverse/")
+        ? "webverse_settings_v1"
+        : "skyshift_settings_v1";
 
 // ========================================
 // SAVE SETTINGS
@@ -312,65 +315,23 @@ function saveSettings() {
 }
 
 // ========================================
-// LOAD SETTINGS
+// LOAD DEFAULT SETTINGS
 // ========================================
 
 function loadSettings() {
 
-    try {
+    // Always start in Auto Mode
+    autoMode = true;
 
-        const savedData =
-            localStorage.getItem(STORAGE_KEY);
+    // Determine scene by current time
+    currentScene = getSceneByTime();
 
-        // Chưa có dữ liệu
-        if (!savedData) {
+    // Reset rain until weather data is ready
+    weather.isRaining = false;
 
-            return;
-        }
+    weather.intensity = 0;
 
-        const settings =
-            JSON.parse(savedData);
+    weather.targetIntensity = 0;
 
-        if (!settings || typeof settings !== "object") {
-
-            return;
-        }
-
-        // Khôi phục Auto Mode
-        autoMode = settings.autoMode === true;
-
-        // Khôi phục khung cảnh
-        if (autoMode) {
-
-            currentScene = getSceneByTime();
-
-        } else if (
-            Object.hasOwn(scenes, settings.scene)
-        ) {
-
-            currentScene = settings.scene;
-        }
-
-        // Khôi phục trạng thái mưa
-        weather.isRaining =
-            settings.rain === true;
-
-        weather.intensity =
-            weather.isRaining ? 1 : 0;
-
-        weather.targetIntensity =
-            weather.intensity;
-
-        console.log(
-            "Settings loaded:",
-            settings
-        );
-
-    } catch (error) {
-
-        console.warn(
-            "Cannot load settings:",
-            error
-        );
-    }
+    console.log("[MotionVault] Auto Mode enabled.");
 }

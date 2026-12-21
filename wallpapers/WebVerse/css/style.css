@@ -1,0 +1,537 @@
+/* ========================================
+   WEBVERSE GLOBAL
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    overflow: hidden;
+
+    background: #061326;
+
+    color: white;
+
+    font-family: "Segoe UI", sans-serif;
+
+    user-select: none;
+}
+
+
+/* ========================================
+   CITY BACKGROUND
+======================================== */
+
+canvas,
+.shade {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+.bg {
+
+    transition: opacity 1.5s ease;
+
+    scale: 1.04;
+}
+
+.shade {
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #03091965,
+            transparent 56%
+        ),
+
+        linear-gradient(
+            0deg,
+            #010715ad,
+            transparent 25%,
+            transparent 80%,
+            #01081944
+        );
+}
+
+#fx {
+
+    touch-action: none;
+
+    pointer-events: auto;
+
+    cursor: default;
+}
+
+
+/* ========================================
+   WEBVERSE LOGO
+======================================== */
+
+#webverseLogo {
+
+    position: fixed;
+
+    top: 5%;
+    left: 4%;
+
+    z-index: 5;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 4px;
+
+    color: var(--clock-color);
+
+    text-shadow:
+        0 0 12px var(--clock-glow);
+
+    pointer-events: none;
+
+    transition:
+        color 1.5s ease,
+        text-shadow 1.5s ease,
+        opacity 0.4s ease;
+}
+
+#webverseLogo svg {
+
+    width: 29px;
+
+    height: 32px;
+
+    filter: drop-shadow(
+        0 0 10px #fb233f65
+    );
+}
+
+
+/* ========================================
+   SKYSHIFT CLOCK
+======================================== */
+
+#clockContainer {
+
+    z-index: 5;
+
+    transition:
+        opacity 0.4s ease;
+}
+
+.clock-time {
+
+    color: var(--clock-color);
+
+    text-shadow:
+
+        0 2px 10px var(--clock-shadow),
+
+        0 0 24px var(--clock-glow),
+
+        0 0 44px var(--clock-glow);
+
+    transition:
+
+        color 1.5s ease,
+
+        text-shadow 1.5s ease;
+}
+
+.clock-date {
+
+    color: var(--date-color);
+
+    text-shadow:
+
+        0 2px 7px var(--clock-shadow),
+
+        0 0 17px var(--clock-glow);
+
+    transition:
+
+        color 1.5s ease,
+
+        text-shadow 1.5s ease;
+}
+
+#localWeather {
+
+    color: var(--clock-color);
+
+    transition: color 1.5s ease;
+}
+
+
+/* ========================================
+   RAIN BUTTON
+======================================== */
+
+.control-panel .rain-btn.active {
+
+    color: var(--lit);
+
+    background:
+        rgba(var(--tint), 0.21);
+
+    box-shadow:
+
+        inset 0 0 0 1px
+        rgba(var(--tint), 0.56),
+
+        0 0 14px
+        rgba(var(--tint), 0.15);
+}
+
+.rain-btn.active .toggle-switch {
+
+    background:
+        rgba(var(--tint), 0.65);
+
+    box-shadow:
+
+        0 0 12px
+        rgba(var(--tint), 0.4);
+}
+
+.rain-btn.active .toggle-circle {
+
+    background: var(--lit);
+
+    transform: translateX(18px);
+}
+
+
+/* ========================================
+   AUTO MODE
+======================================== */
+
+body.auto-mode .scene-btn,
+body.auto-mode .rain-btn {
+
+    cursor: default;
+
+    opacity: 0.62;
+}
+
+body.auto-mode .scene-btn:hover,
+body.auto-mode .rain-btn:hover {
+
+    transform: none;
+}
+
+body.auto-mode .scene-btn.active {
+
+    opacity: 1;
+}
+
+
+/* ========================================
+   SPOTIFY PLAYER
+======================================== */
+
+#musicPlayer {
+
+    z-index: 7;
+
+    transition:
+
+        background 0.6s ease,
+
+        backdrop-filter 0.6s ease,
+
+        box-shadow 0.6s ease,
+
+        opacity 0.4s ease;
+}
+
+
+/* ========================================
+   TOP RIGHT CONTROLS
+======================================== */
+
+.web-tools {
+
+    position: fixed;
+
+    top: 4%;
+    right: 4%;
+
+    z-index: 15;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+.web-tools button {
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.25);
+
+    color: var(--lit);
+
+    cursor: pointer;
+
+    background:
+
+        linear-gradient(
+            150deg,
+            #ffffff22,
+            #ffffff05
+        ),
+
+        rgba(10, 20, 40, 0.2);
+
+    backdrop-filter:
+        blur(14px) saturate(130%);
+
+    -webkit-backdrop-filter:
+        blur(14px) saturate(130%);
+
+    box-shadow:
+
+        inset 0 1px 2px #ffffff30,
+
+        0 4px 18px #00000018;
+
+    transition:
+
+        color 1s ease,
+
+        background-color 0.4s ease,
+
+        box-shadow 0.4s ease,
+
+        transform 0.25s ease,
+
+        opacity 0.4s ease;
+}
+
+.web-tools svg {
+
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 1.7;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+.web-tools button:hover {
+
+    transform: scale(1.08);
+
+    background-color:
+        rgba(var(--tint), 0.25);
+
+    box-shadow:
+
+        inset 0 1px 4px #ffffff40,
+
+        0 0 18px
+        rgba(var(--tint), 0.25);
+}
+
+.web-tools button:active {
+
+    transform: scale(0.92);
+}
+
+.web-tools button[aria-pressed="true"] {
+
+    background-color:
+        rgba(var(--tint), 0.38);
+
+    box-shadow:
+
+        inset 0 1px 4px #ffffff50,
+
+        0 0 20px
+        rgba(var(--tint), 0.3);
+}
+
+
+/* ========================================
+   AUDIO ICON
+======================================== */
+
+#ambient[aria-pressed="false"] .sound-on {
+
+    display: none;
+}
+
+#ambient[aria-pressed="true"] .sound-off {
+
+    display: none;
+}
+
+
+/* ========================================
+   HIDE INTERFACE
+======================================== */
+
+body.clean #webverseLogo,
+body.clean #clockContainer,
+body.clean #musicPlayer,
+body.clean #controlDock,
+body.clean #ambient {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+body.clean #eye {
+
+    opacity: 0.15;
+}
+
+body.clean #eye:hover {
+
+    opacity: 1;
+}
+
+
+/* ========================================
+   ERROR MESSAGE
+======================================== */
+
+#error {
+
+    position: fixed;
+
+    top: 12px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 30;
+
+    color: white;
+
+    background: #8d1939db;
+
+    border-radius: 12px;
+
+    padding: 12px 20px;
+
+    font-size: 13px;
+}
+
+#error:empty {
+
+    display: none;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1450px) {
+
+    #controlDock {
+
+        left: auto;
+
+        right: 3vw;
+
+        transform: none;
+    }
+}
+
+@media (max-width: 1100px) {
+
+    #controlPanel .scene-btn span,
+    #controlPanel .auto-btn span {
+
+        display: none;
+    }
+}
+
+@media (max-width: 850px) {
+
+    #controlDock {
+
+        left: 50%;
+
+        right: auto;
+
+        transform: translateX(-50%);
+
+        bottom: 70px;
+    }
+
+    #musicPlayer {
+
+        bottom: 165px;
+
+        width: min(340px, 90vw);
+    }
+}
+
+/* ========================================
+   SCENE TRANSITION
+======================================== */
+
+body[data-scene] > canvas.bg {
+    opacity: 1 !important;
+    transition: opacity 1.5s ease;
+}
+
+/* DAY */
+
+body[data-scene="day"] > canvas.bg:nth-of-type(2),
+body[data-scene="day"] > canvas.bg:nth-of-type(3) {
+    opacity: 0 !important;
+}
+
+/* SUNSET */
+
+body[data-scene="sunset"] > canvas.bg:nth-of-type(3) {
+    opacity: 0 !important;
+}
+

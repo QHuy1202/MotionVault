@@ -63,6 +63,30 @@ for pattern in (
 
         WEB_FILES["/" + file.relative_to(ROOT).as_posix()] = file
 
+# ================================================
+# WEBVERSE WALLPAPER
+# ================================================
+
+WV_ROOT = ROOT.parent / "WebVerse"
+
+for name in (
+
+    "index.html",
+
+    "css/style.css",
+
+    "js/city.js",
+
+    "js/effects.js",
+
+    "js/main.js"
+
+):
+
+    WEB_FILES["/webverse/" + name] = WV_ROOT / name
+
+
+WEB_FILES["/webverse/"] = WV_ROOT / "index.html"
 
 # ================================================
 # DETECT SPOTIFY SESSION
