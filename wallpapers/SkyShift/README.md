@@ -4,7 +4,7 @@
 
 **An interactive landscape that follows the rhythm of your day.**
 
-![Version](https://img.shields.io/badge/Version-1.0.0-8B5CF6?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.1.0-8B5CF6?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Windows-11-0078D4?style=for-the-badge)
 ![Spotify](https://img.shields.io/badge/Spotify-Integrated-1DB954?style=for-the-badge&logo=spotify&logoColor=white)
 
@@ -67,13 +67,25 @@ Moonlight, stars, atmospheric rainfall, and shooting stars.
 - Animated lake reflections
 - Layered mountain and forest landscapes
 
-### Automatic Weather
+### Automatic Environment
 
-- Windows location integration
-- Local sunrise and sunset data
-- Weather-based rainfall
+- Auto Mode enabled by default on startup
+- Automatic scene selection based on local time
+- Location-based sunrise and sunset detection
+- Dynamic transitions between day, sunset, and night
+- Weather-based rainfall intensity
 - Current temperature and weather conditions
-- Automatic weather updates
+- Periodic weather updates
+- Offline fallback using the local system clock
+- Automatic locking of manual scene and rain controls
+
+### Shared Wallpaper System
+
+- Shared Python Bridge with WebVerse
+- Unified Spotify Desktop integration
+- Shared weather and location services
+- Multiple wallpapers served through a single local server
+- A single background process for supported wallpapers
 
 ### Spotify Integration
 
@@ -142,32 +154,39 @@ $python = "$env:LOCALAPPDATA\SkyShiftMusic\Scripts\python.exe"
 ```powershell
 & $python -m pip install -r ".\wallpapers\SkyShift\spotify\requirements.txt"
 ```
+### 4. Start the shared MotionVault server
 
-### 4. Start the SkyShift server
+SkyShift and WebVerse share a single Python Bridge
+for wallpaper hosting, Windows location services,
+and Spotify Desktop integration.
 
 ```powershell
-& $python ".\wallpapers\SkyShift\spotify\bridge.py"
+& "$env:LOCALAPPDATA\SkyShiftMusic\Scripts\python.exe" -X utf8 -u ".\wallpapers\SkyShift\spotify\bridge.py"
 ```
 
-Expected output:
+Keep the server running while using either wallpaper.
 
-```text
-[INFO] Starting SkyShift Server...
-[SUCCESS] SkyShift Server is running.
-[INFO] Wallpaper: http://127.0.0.1:47831
-[INFO] Spotify: ws://127.0.0.1:47831
-[INFO] Waiting for SkyShift connection...
-```
+If the updated MotionVault server is already running,
+you can skip this step.
 
-Keep the server running while using SkyShift.
+> [!IMPORTANT]
+> Only one instance of the Python Bridge should run
+> on port 47831 at a time.
 
 ### 5. Preview the wallpaper
 
-Open the following address in a browser.
+Open the desired wallpaper address in your browser.
 
-```text
-http://127.0.0.1:47831
-```
+| Wallpaper | Local Address |
+|---|---|
+| SkyShift | http://127.0.0.1:47831/ |
+| WebVerse | http://127.0.0.1:47831/webverse/ |
+
+Both wallpapers use the same local server and can
+be added individually to Lively Wallpaper.
+
+[Explore WebVerse →](../WebVerse/README.md)
+
 
 ### 6. Set as desktop wallpaper
 
@@ -214,11 +233,49 @@ from the wallpaper player or browser.
 
 ### Automatic Mode
 
-When Auto is enabled, SkyShift selects the scene
-and rainfall based on local conditions.
+Auto Mode is enabled by default whenever SkyShift loads.
 
-Manual scene and rainfall controls are locked
-until Auto is disabled.
+The wallpaper automatically adjusts its environment
+according to local time, astronomical data, and
+weather conditions.
+
+| Event | Auto Mode |
+|---|---|
+| Windows startup with SkyShift loaded | Enabled |
+| Switching to SkyShift | Enabled on load |
+| Reloading the wallpaper | Enabled |
+| Manually disabling Auto Mode | Disabled until reload or reactivation |
+
+While Auto Mode is active, manual scene selection
+and rainfall controls are locked.
+
+Users can disable Auto Mode at any time to customize
+the environment manually.
+
+### Scene Schedule
+
+When astronomical data is available, SkyShift uses
+local sunrise and sunset times to determine the scene.
+
+| Scene | Time |
+|---|---|
+| Day | Sunrise until 45 minutes before sunset |
+| Sunset | 45 minutes before sunset until 20 minutes after sunset |
+| Night | 20 minutes after sunset until sunrise |
+
+### Offline Fallback
+
+If astronomical data is unavailable, SkyShift uses
+the following local time schedule.
+
+| Scene | Time |
+|---|---|
+| Day | 06:00 – 16:59 |
+| Sunset | 17:00 – 18:59 |
+| Night | 19:00 – 05:59 |
+
+Automatic rainfall requires available weather data.
+
 
 ### Spotify Controls
 
@@ -302,6 +359,48 @@ The Python server must remain running.
 
 Configure it to run in the background at Windows sign-in
 for persistent desktop use.
+
+---
+
+## Changelog
+
+### v1.1.0
+
+#### Added
+
+- Shared wallpaper server supporting SkyShift and WebVerse.
+- Unified Python Bridge for multiple wallpapers.
+- Automatic environment initialization on startup.
+
+#### Changed
+
+- Auto Mode is now enabled whenever the wallpaper loads.
+- Previous manual scene and rainfall settings are no longer
+  restored on startup.
+- Updated installation instructions for the shared server.
+
+### v1.0.0
+
+Initial release of SkyShift.
+
+- Dynamic landscape rendering.
+- Day, sunset, and night environments.
+- Animated clouds and shooting stars.
+- Dynamic rainfall and lake reflections.
+- Location-based weather integration.
+- Spotify Desktop integration.
+- Translucent interactive controls.
+- Lively Wallpaper support.
+
+---
+
+## Related Wallpapers
+
+| Wallpaper | Description |
+|---|---|
+| [WebVerse](../WebVerse/README.md) | An interactive city skyline with animated spider webs, dynamic weather, and cinematic lighting. |
+
+[Explore the MotionVault collection →](../../README.md)
 
 ---
 
